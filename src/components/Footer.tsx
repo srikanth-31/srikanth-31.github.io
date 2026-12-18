@@ -25,11 +25,17 @@ export function Footer() {
           </p>
           <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <li>
-              <a href={`mailto:${contact.email}`} onClick={copyEmail} className="hover:underline" title="Email me (address is copied too)">
-                {contact.email}
+              <a
+                href={`mailto:${contact.email}`}
+                onClick={copyEmail}
+                className="hover:underline"
+                title={contact.email}
+                aria-label={`Email ${contact.email}`}
+              >
+                Email
               </a>
-              <span role="status" className={`ml-2 text-[#248a3d] transition-opacity dark:text-[#30d158] ${copied ? 'opacity-100' : 'opacity-0'}`}>
-                Copied
+              <span role="status" className="ml-1.5 text-[#248a3d] dark:text-[#30d158]">
+                {copied ? 'Copied' : ''}
               </span>
             </li>
             <li>
