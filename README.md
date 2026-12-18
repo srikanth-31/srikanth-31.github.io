@@ -58,3 +58,9 @@ Vercel served the source files without building them. `vercel.json` sets the bui
 Works as a static site on Vercel, Netlify, Cloudflare Pages or GitHub Pages.
 `vercel.json` and `public/_redirects` send unknown URLs to the app, which shows the custom 404 page.
 Theme choice is saved in localStorage. Animations follow the user's `prefers-reduced-motion` setting.
+
+### GitHub Pages
+`.github/workflows/deploy.yml` builds and publishes the site on every push to `main`.
+1. Push this project to a GitHub repo. Name it `<username>.github.io` for the address `https://<username>.github.io`; any other name gives `https://<username>.github.io/<repo>/`. The workflow sets the right base path either way.
+2. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Open the **Actions** tab, wait for "Deploy to GitHub Pages" to go green, and the link appears there.

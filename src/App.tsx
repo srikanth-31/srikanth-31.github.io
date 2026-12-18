@@ -16,9 +16,11 @@ import { Statement } from './components/sections/Statement';
 import { useTheme } from './hooks/useTheme';
 
 // VITE_PREVIEW=true: hosted under a sub-path you don't control (e.g. a Claude preview link), so skip the 404 page.
+// BASE_URL is '/' normally, or '/<repo>/' when built for a GitHub Pages project site.
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const path = window.location.pathname.replace(/\/+$/, '');
 const isHome =
-  import.meta.env.VITE_PREVIEW === 'true' ||
-  ['/', '/index.html'].includes(window.location.pathname.replace(/\/+$/, '') || '/');
+  import.meta.env.VITE_PREVIEW === 'true' || path === base || path === `${base}/index.html`;
 
 export default function App() {
   const { theme, toggle } = useTheme();
