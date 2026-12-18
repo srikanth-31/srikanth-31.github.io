@@ -1,18 +1,36 @@
+import { useState } from 'react';
 import { contact, profile } from '../data/portfolio';
 
 export function Footer() {
+  const [copied, setCopied] = useState(false);
+
+  // Email links don't open anything for visitors without a mail app (or inside
+  // some previews), so clicking also copies the address and says so.
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard blocked: the address is visible anyway */
+    }
+  };
+
   return (
     <footer className="bg-alt">
-      <div className="mx-auto max-w-[1080px] px-5 py-6 text-xs text-subtle sm:px-8">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row">
+      <div className="mx-auto max-w-[1080px] px-5 pt-6 pb-20 text-xs text-subtle sm:px-8 sm:pb-6">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <p>
             Copyright © {new Date().getFullYear()} {profile.name}. {profile.location}.
           </p>
-          <ul className="flex gap-4">
+          <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <li>
-              <a href={`mailto:${contact.email}`} className="hover:underline">
-                Email
+              <a href={`mailto:${contact.email}`} onClick={copyEmail} className="hover:underline" title="Email me (address is copied too)">
+                {contact.email}
               </a>
+              <span role="status" className={`ml-2 text-[#248a3d] transition-opacity dark:text-[#30d158] ${copied ? 'opacity-100' : 'opacity-0'}`}>
+                Copied
+              </span>
             </li>
             <li>
               <a href={contact.linkedin} target="_blank" rel="noreferrer" className="hover:underline">
