@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens: light (default) ─────────────────────── */
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f5f5f7;
+  --bg-elev: #ffffff;
+  --fg: #1d1d1f;
+  --muted: #6e6e73;
+  --subtle: #86868b;
+  --card: #f5f5f7;
+  --card-hover: #ececf0;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --link: #0066cc;
+  --nav: rgba(255, 255, 255, 0.72);
+  --code-bg: #0b0b0f;
+  color-scheme: light;
+}
+
+/* ── Design tokens: dark ────────────────────────────────── */
+.dark {
+  --bg: #000000;
+  --bg-alt: #101012;
+  --bg-elev: #1c1c1e;
+  --fg: #f5f5f7;
+  --muted: #a1a1a6;
+  --subtle: #86868b;
+  --card: #161618;
+  --card-hover: #1f1f22;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --link: #2997ff;
+  --nav: rgba(22, 22, 23, 0.72);
+  --code-bg: #0b0b0f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, 'JetBrains Mono', Menlo, monospace;
+  --color-base: var(--bg);
+  --color-alt: var(--bg-alt);
+  --color-elev: var(--bg-elev);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-link: var(--link);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 3.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-base text-fg font-sans antialiased;
+  letter-spacing: -0.011em;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: rgba(0, 113, 227, 0.25);
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  /* Large display type, tightly tracked */
+  .display {
+    @apply font-semibold;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  /* Accent gradient text, used sparingly */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(90deg, #2997ff 0%, #7a5cff 50%, #e05fd0 100%);
+  }
+
+  .glass {
+    @apply rounded-3xl bg-card;
+  }
+
+  .glass-hover {
+    @apply transition-all duration-500 hover:scale-[1.015];
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full bg-card px-3 py-1 text-xs font-medium text-muted;
+  }
+
+  .btn,
+  .btn-primary,
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-[15px] font-normal transition-all duration-300;
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-[var(--accent-hover)];
+  }
+  .btn-ghost {
+    @apply border border-accent text-link hover:bg-accent hover:text-white;
+  }
+
+  /* Text link with a chevron, e.g. "Learn more >" */
+  .link {
+    @apply inline-flex items-center gap-0.5 text-link hover:underline;
+    text-underline-offset: 3px;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full bg-card text-fg transition-colors duration-300 hover:bg-card-hover;
+  }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2997ff"/><stop offset="0.5" stop-color="#7a5cff"/><stop offset="1" stop-color="#e05fd0"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <text x="600" y="270" text-anchor="middle" font-family="-apple-system, Inter, Arial, sans-serif" font-size="96" font-weight="600" letter-spacing="-3" fill="#1d1d1f">Srikanth Ganji.</text>
+  <text x="600" y="360" text-anchor="middle" font-family="-apple-system, Inter, Arial, sans-serif" font-size="44" font-weight="600" letter-spacing="-1" fill="url(#g)">Full Stack Product Engineer</text>
+  <text x="600" y="430" text-anchor="middle" font-family="-apple-system, Inter, Arial, sans-serif" font-size="28" fill="#6e6e73">Java · Spring Boot · Kafka · React · Angular</text>
+</svg>
