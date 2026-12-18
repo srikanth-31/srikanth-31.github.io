@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Mail } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from './ui/BrandIcons';
 import { contact, profile } from '../data/portfolio';
 
 export function Footer() {
@@ -23,29 +25,43 @@ export function Footer() {
           <p>
             Copyright © {new Date().getFullYear()} {profile.name}. {profile.location}.
           </p>
-          <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <li>
               <a
                 href={`mailto:${contact.email}`}
                 onClick={copyEmail}
-                className="hover:underline"
+                className="inline-flex align-middle text-subtle transition-colors hover:text-fg"
                 title={contact.email}
                 aria-label={`Email ${contact.email}`}
               >
-                Email
+                <Mail size={18} aria-hidden="true" />
               </a>
               <span role="status" className="ml-1.5 text-[#248a3d] dark:text-[#30d158]">
                 {copied ? 'Copied' : ''}
               </span>
             </li>
             <li>
-              <a href={contact.linkedin} target="_blank" rel="noreferrer" className="hover:underline">
-                LinkedIn
+              <a
+                href={contact.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex align-middle text-subtle transition-colors hover:text-fg"
+                title="LinkedIn"
+                aria-label="LinkedIn profile"
+              >
+                <LinkedinIcon size={18} />
               </a>
             </li>
             <li>
-              <a href={contact.github} target="_blank" rel="noreferrer" className="hover:underline">
-                GitHub
+              <a
+                href={contact.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex align-middle text-subtle transition-colors hover:text-fg"
+                title="GitHub"
+                aria-label="GitHub profile"
+              >
+                <GithubIcon size={18} />
               </a>
             </li>
           </ul>
