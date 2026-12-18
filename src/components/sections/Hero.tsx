@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ChevronRight, Download } from 'lucide-react';
 import { contact, profile } from '../../data/portfolio';
-import { Laptop } from '../Laptop';
+import { LogoOrbit } from '../LogoOrbit';
 import { ResumeLink } from '../Resume';
 import { GithubIcon, LinkedinIcon } from '../ui/BrandIcons';
 
@@ -56,8 +56,8 @@ export function Hero() {
           </span>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.4, delay: 0.5, ease }} className="mt-16 sm:mt-20">
-          <Laptop />
+        <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.4, delay: 0.5, ease }} className="mt-10 sm:mt-14">
+          <LogoOrbit />
         </motion.div>
       </div>
     </section>
