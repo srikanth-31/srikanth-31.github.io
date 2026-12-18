@@ -144,28 +144,15 @@ body {
   }
 }
 
-/* Logo orbit (hero) */
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+/* Architecture flow (hero) */
+.arch-box {
+  transition: stroke 0.3s ease;
+}
+.arch-node:hover .arch-box {
+  stroke: var(--link);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-dot {
+    display: none;
   }
-}
-.spin {
-  animation: spin var(--spin, 60s) linear infinite;
-  animation-direction: var(--dir, normal);
-}
-.orbit:hover .spin {
-  animation-play-state: paused;
-}
-
-@keyframes pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 rgba(122, 92, 255, 0.35);
-  }
-  100% {
-    box-shadow: 0 0 0 28px rgba(122, 92, 255, 0);
-  }
-}
-.pulse-ring {
-  animation: pulse-ring 2.6s ease-out infinite;
 }
