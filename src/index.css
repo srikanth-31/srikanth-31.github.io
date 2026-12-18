@@ -143,16 +143,3 @@ body {
     @apply inline-flex h-11 w-11 items-center justify-center rounded-full bg-card text-fg transition-colors duration-300 hover:bg-card-hover;
   }
 }
-
-/* Architecture flow (hero) */
-.arch-box {
-  transition: stroke 0.3s ease;
-}
-.arch-node:hover .arch-box {
-  stroke: var(--link);
-}
-@media (prefers-reduced-motion: reduce) {
-  .flow-dot {
-    display: none;
-  }
-}

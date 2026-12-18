@@ -1,6 +1,6 @@
 # Srikanth Ganji — Portfolio (Apple-inspired edition)
 
-A light/dark, fully responsive developer portfolio in a clean, Apple-inspired product-page style (system font, generous whitespace, frosted navigation, an animated architecture diagram, scroll-linked text, bento tiles, project carousel) built with **React 19 + TypeScript + Tailwind CSS v4 + Framer Motion + Lucide**, bundled with Vite.
+A light/dark, fully responsive developer portfolio in a clean, Apple-inspired product-page style (system font, generous whitespace, frosted navigation, scroll-linked text, bento tiles, project carousel) built with **React 19 + TypeScript + Tailwind CSS v4 + Framer Motion + Lucide**, bundled with Vite.
 
 ## Quick start
 ```bash
@@ -39,7 +39,7 @@ src/
   components/
     ui/                    ← Section, Reveal, BrandIcons
     sections/              ← Hero, Statement, About, Skills, Experience, Projects, Highlights, Education, Contact
-    ArchitectureFlow.tsx   ← animated system diagram in the hero (edit NODES / EDGES)
+    Laptop.tsx + CodeWindow.tsx ← laptop that opens on scroll, with the animated code window
     ui/ScrollText.tsx      ← words that light up as you scroll
     Navbar, Footer, BackToTop, NotFound
 ```
